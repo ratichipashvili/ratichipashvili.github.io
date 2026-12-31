@@ -49,11 +49,36 @@ Nothing goes online until I **Push**. I can experiment freely before that.
 - Don't delete the `<` `>` tags themselves.
 
 ### Add a photo
-1. Make it smaller first. Photos from a phone are huge; aim for about 1600 px wide, under 500 KB.
-   (Free tool: https://squoosh.app)
-2. Name it simply: lowercase, no spaces, e.g. `agar-dispenser-v2.jpg`
-3. Put it in the `assets` folder.
-4. In the HTML: `<img src="assets/agar-dispenser-v2.jpg" alt="Short description of the photo">`
+1. **Shrink it first.** Phone photos are huge. Use https://squoosh.app:
+   Resize → width 1600 (portrait: 1000) → MozJPEG, quality ~75 → under 500 KB → Download.
+2. **Name it simply:** lowercase, hyphens, no spaces, no Georgian letters.
+   ✅ `agar-dispenser-v2.jpg`  ❌ `IMG_2031 (2).JPG`
+3. **Put it in** `assets/photos/`.
+4. **Replace a placeholder.** Ctrl+F to find a line like
+   `<div class="ph">Photo:<br>Automated agar dispenser (v1)</div>`
+   and replace the whole line with:
+   ```html
+   <img class="photo" src="assets/photos/agar-dispenser-v1.jpg" alt="Short description of the photo">
+   ```
+   (The portrait at the top uses `class="photo portrait"`.)
+5. The name in `src="..."` must match the file **exactly**, including capitals and `.jpg`/`.png`.
+   A broken-image icon almost always means a name mismatch.
+
+### Change the portrait size
+In the `<style>` section find `.photo.portrait{...}` and change `max-width:380px`
+(smaller: 300px, bigger: 450px). If the head is cut off, keep `object-position:top`.
+
+### Add a video
+**Longer than ~20 seconds → YouTube** (upload as *Unlisted*). Take the ID from
+`youtube.com/watch?v=AbC123xyz` and paste:
+```html
+<iframe class="video" src="https://www.youtube-nocookie.com/embed/AbC123xyz" title="What the video shows" allowfullscreen></iframe>
+```
+**Short clip (under 20 MB) → put the .mp4 in** `assets/videos/` and paste:
+```html
+<video class="video" src="assets/videos/dispenser-demo.mp4" controls muted playsinline></video>
+```
+GitHub refuses files over 100 MB. When in doubt, use YouTube.
 
 ### Get updated files from Claude (a zip)
 1. Extract the zip.

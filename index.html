@@ -54,6 +54,12 @@
       display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:14px;padding:16px}
   .ph.portrait{aspect-ratio:4/5}
   .ph.wide{aspect-ratio:16/10}
+  /* === PHOTOS & VIDEOS === */
+  .photo{width:100%;display:block;border-radius:14px;object-fit:cover}
+  .photo.portrait{aspect-ratio:4/5;max-width:380px;margin-left:auto;object-position:top}
+  .project .photo{border-radius:0;height:100%;min-height:260px}
+  .video{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;display:block;background:#000}
+  .project .video{border-radius:0;height:100%;min-height:260px}
 
   section{padding:72px 0;border-top:1px solid var(--line)}
   h2{font-size:32px;letter-spacing:-.02em;margin-bottom:8px}
@@ -122,7 +128,7 @@
         <div class="stat"><b>1</b><span>research internship</span></div>
       </div>
     </div>
-    <div class="ph portrait">Portrait photo<br>(Rati in the lab or with a device)</div>
+    <img class="photo portrait" src="assets/photos/rati-portrait.jpg" alt="Rati Chipashvili">
   </div>
 </header>
 
